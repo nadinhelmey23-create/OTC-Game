@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أوتسي - OTC Card Game</title>
+<meta name="theme-color" content="#3b2465"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="claude:search" content="لعبة كروت لتعلم الأسماء التجارية للأدوية المتداولة في الصيدليات المصرية. تلعبها لوحدك للمذاكرة أو أونلاين مع الأصحاب بنفس قواعد اللعبة: أوتسي، شقلب وأقلب، المزاد، وكروت الأوامر. شبيهة بألعاب الكويز الجماعية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff1d6;--tx:#3b2465;--cd:#fff;--pu:#3b2465;--ye:#f9c22e;--or:#f47c48;--rd:#e8353a;--gr:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1636;--tx:#f6e9ff;--cd:#2c2050;--pu:#f9c22e}}
+:root[data-theme="dark"]{--bg:#1f1636;--tx:#f6e9ff;--cd:#2c2050;--pu:#f9c22e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+#app{max-width:520px;margin:0 auto;padding:14px}
+h1{margin:6px 0;text-align:center;font-size:2.2rem;color:var(--pu)}
+.sub{text-align:center;opacity:.8;margin:0 0 14px}
+.box{background:var(--cd);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0002}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14px;margin:4px 0;width:100%;background:var(--or);color:#fff;cursor:pointer}
+button.s{background:var(--pu);color:var(--bg)}
+button.g{background:var(--gr)}button.r{background:var(--rd)}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row>*{flex:1}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--pu);background:var(--bg);color:var(--tx);margin:4px 0}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+.pl{flex:1;min-width:80px;background:var(--cd);border-radius:12px;padding:6px 8px;text-align:center;font-size:.9rem;border:2px solid transparent}
+.pl.on{border-color:var(--or)}.pl b{display:block;font-size:1.3rem}
+.h{border-radius:18px;padding:14px;margin:8px 0;font-size:1.1rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.h1{background:var(--ye);color:#3b2465}.h2{background:var(--or);color:#fff}.h3{background:var(--rd);color:#fff}
+.h i{font-style:normal;background:#0003;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.big{font-size:2rem;font-weight:800;text-align:center;direction:ltr;letter-spacing:3px;word-break:break-all;color:var(--pu)}
+.ans{background:var(--pu);color:var(--bg);border-radius:12px;padding:10px;text-align:center;font-weight:800;direction:ltr;font-size:1.3rem}
+.m{text-align:center;font-size:1.4rem;font-weight:800;margin:8px 0}
+.t{text-align:center;font-size:2.4rem;font-weight:800;color:var(--rd)}
+.sm{font-size:.85rem;opacity:.75;text-align:center}
+.cmd{font-size:4rem;text-align:center;font-weight:800;color:var(--pu)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+.it button{width:auto;padding:6px 12px;margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D={"o": [["Voltaren", "جل لألام الرقبة و الظهر و المفاصل", "A.C: Diclofenac", "فيه 3 أحجام منه 25 - 50 - 100 gram"], ["Kenacomb", "كريم للألتهابات و ل Fungi و ل bacteria", "علبته صفراء", "أشهر كريم للتسلخات"], ["Celebrex", "مسكن مينفعش مع مريض القلب", "أسمه شبه أسم دوا أكتئاب", "تأثيره أقل علي المعدة و الكلى - A.C: Celecoxib"], ["Panadol", "فيه منه أسماء كتيرة و شركات كتيرة منزلاه", "فيه منه أسود و أصفر و أحمر و أزرق", "أكتر مسكن أمن وتركيزه 500mg"], ["Cataflam", "فيه منه تركيزين 25mg, 50mg", "مسكن تأثيره سريع", "A.C: diclofenac potassium"], ["Catafast", "مسكن قوي تركيزه 50mg", "A.C: diclofenac potassium", "فوار مشهور لوجع الأسنان"], ["Brufen", "مسكن في منه شراب و أقراص و فوار", "فيه منه تركيزات من 200-800 mg", "A.C: Ibuprofen"], ["Voltaren", "مسكن تركيزاته 25-75-100 mg", "فيه منه أقراص و حقن و كريم و لبوس", "A.C: diclofenac sodium"], ["Otrivin", "دوا استخدامه الكتير بيقلب بالعكس", "A.C: Xylometazoline", "قطرة أنف للبرد الحد الأقصي لأستخدامها 7 أيام"], ["Cevamol", "فوار للبرد بطعم البرتقال", "أمن للحوامل", "Vitamin C معاه Paracetamol"], ["Decancit", "دوا للبرد مفيهوش analgesics", "A.C: Cetrizine + Psuedoephidrine", "العلبة عليها حد بيعطس المثيل له Clearest"], ["Oplex", "دوا للكحة الناشفة و كحة ببلغم", "فيه منه شرب و لبوس", "العلبة عليها معلقة"], ["Acetylcysteine", "دوا مذيب للبلغم", "فيه منه تركيزين 200 , 600 mg", "فوار عليته زرقة أو أصفر في أخضر"], ["Mucosol", "دوا مذيب للبلغم", "A.C: Carbocysteine", "فيه منه شراب و أقراص للكبار و شراب للأطفال"], ["Notussil", "دوا للكحة الناشفة", "A.C: Cloperastine", "علبة لونها فضي في أحمر وعليها رئة"], ["All-Vent", "دوا للكحة ببلغم", "شراب Sugar free", "فيه Guaifenesin ومينفعش للأطفال أقل من 6 سنوات"], ["Antinal", "دوا للأسهال في منه شراب و أقراص", "كبسولة صفراء", "A.C: Nifuroxazide"], ["Nanazoxid", "دوا للأسهال في منه شراب و أقراص", "قرص أصفر", "A.C: Nitazoxanide"], ["Gaviscon", "دوا للحموضة فيه منه أكياس و شراب", "A.C: Ca carbonate, Na bicarbonate, Na arginate", "كيس طويل أزرق في بمبي"], ["Maalox", "دوا للحموضة فيه منه أكياس و شراب", "A.C: Al hydroxide, Mg hydroxide", "كيس أزرق عليه لمونة"], ["Nexium", "دوا لمشاكل المعدة غالي جداً", "فيه منه تركيزين 20, 40 mg", "A.C: Esomeprazole علبته لونه موف"], ["Downoprazol", "دوا للحموضة فيه منه أكياس و شراب", "فيه منه تركيزين 20, 40 mg", "Omeprazole معاه"], ["Acretin", "كريم ل Acne", "A.C: Tretinoin", "ليه تركيزين 0.025%, 0.05% ومثيله Acne-Free"], ["Daktarin", "جيل لقرح الفم", "A.C: Miconazole", "مثيله Miconaz"], ["Lamifen", "دوا للفطريات فيه منه كريم و أقراص", "A.C: Terbinafine", "مثيله Lamisil"], ["Gynozol", "دوا للفطريات فيه منه كريم و pessaries", "A.C: Miconazole", "العلبة عليها وردة ل Vaginal Infection"], ["Polyfresh", "A.C: Na hyaluronate", "قطرة مرطبة للعين", "في منها Extra و Advanced"], ["Limiless Woman Max", "Multivitamin فيه منه أقراص و فيه gum منه", "في برطمان", "For Women"], ["Milga", "Vitamin B Complex", "فيه منه عادي و Advance", "علبة حمرا"], ["Vidrop", "Vitamin D", "نقط فم للأطفال", "علبة عليها ولد و بنت"], ["Methyltechno", "Vitamin B12", "للألتهاب الأعصاب", "لزقة علي اللسان"], ["Mebo", "مرهم مادته طبيعية", "مثيله Burnasores", "أشهر مرهم حروق"], ["Reparil", "A.C: Aescin, Diethylamine salicylate", "جل علبته خضرا", "أشهر جل للتورم"], ["Eucarbon", "من أشهر أدوية القولون", "علبة صفرا و عليها زرع", "الناس بتسميه أقراص الفحم"], ["Spasmopyralgin M", "مضاد للتقلصات", "العلبة فيها شريط", "الحباية البني"], ["Agiolax", "ملين Bulk و Stimulant", "فوار بس مش بيفور", "علبته صفرا"], ["Duphalac", "Osmotic ملين أمن للأطفال", "A.C: Lactulose", "شراب ملوش علبة"], ["Nassar", "أشهر ملين Purgative", "شريط أحمر", "العلبة فيها 12 شريط"], ["GTN", "أشهر كريم Hemorrhoids", "أسمه على أسم المادة الفعالة", "علبته صفرا و من 3 حروف"], ["Faktu", "ل Hemorrhoids فيه منه Suppository و cream", "A.C: Policresulen + Cinchocaine hydrochloride", "علبته أبيض في أزرق"], ["Imodium", "دوا اسهال مش Anti-protozoal", "A.C: Loperamide", "علبته زرقاء"]], "f": [["DEVAROL", "عدد وحدات Vitamin D؟ و ليه طريقتين لل Adminstration؟ ايه الفرق بينه و بين مثيله Decapreno", ["200.000 I.U.", "IM or Oral", "علبته فيها أمبول واحد علبة Decapreno فيها أمبولين"]], ["FOLIC ACID", "أيه تركيزاته و بيستخدم mainly لمين؟", ["2.5 mg, 5mg", "500 Mcg", "Pregnant Woman"]], ["OCTOZINC", "أيه أشهر كبسولات Vitamin C ؟ أدوية فيها Vitamin C + Zinc ؟", ["C-Retard", "C Zinc", "Immuno Mash", "Limitless C-Zinc"]], ["SYSTANE", "أيه أنواعها؟", ["Systane", "Systane Ultra", "Systane Hydration", "Systane Gel"]], ["MINALAX", "أيه جرعته و أيه Precautions بتاعته؟", ["قرص أو قرصين بليل قبل النوم", "ما تستخدموش أكتر من كذا يوم ورى بعض من غير ما تسأل دكتور علشان الأمعاء ما تتعودش عليه", "اشرب مية كتير طول اليوم", "خده قبل ما تنام، لأنه بيبدأ يشتغل بعد 6 لـ 12 ساعة"]], ["PICOLAX", "أيه dosage form بتاعته و أيه مثيله أقراص؟", ["نقط فم", "Laxeol-PI"]], ["HEMOCLAR", "أيه استخدامه؟", ["Bruises (Anti-inflammatory) كدمات و تورمات و ألام العضلات"]], ["BETADINE", "أيه ال dosage forms بتاعته في السوق؟", ["Vaginal Wash", "Shampoo", "Antiseptic Solution", "Mouth Gargle"]], ["ACNIACT", "أيه المواد الفعالة بتاعته؟", ["Adapalene (0.1%)", "Benzoyl Peroxide (2.5%)"]], ["ADAPALENE", "أيه ال Patient Counseling Points بتاعته؟", ["بنستخدم طبقة رفيعة (كمية قليلة جداً) علي البشرة مرة واحد في اليوم", "لازم على بشرة نضيفة و نتأكد أنها ناشفة تماماً", "مانتعرضش للشمس من غير sun screen طول ما انت بتستخدمه", "نبعده عن العين و الفم و أي أماكن حساسة في الوش"]], ["CLOSOL", "أيه ال dosage form و أيه المادة الفعالة بتاعته؟", ["Spray", "Clotrimazole"]], ["MOOVE", "أيه استخدامه؟ أيه المواد الفعالة و أزاي بيدوا effect؟", ["Topical analgesic", "Menthol: Cooling effect", "Methylsalicylate: Counterirritant and anti-inflammatory"]], ["CONGESTAL", "هو Anti-Histamine generation كام؟ وبينيم ولا لأ؟", ["1st Generation", "YES"]], ["TELFAST", "أيه المادة الفعالة التركزين بنوعه و أستخدام كل تركيز؟", ["Fexofenadine 120mg: لحساسية الأنف و علاج العطس و الرشح و حكة الانف و العين", "Fexofenadine 180mg: ليه استخدام زيادة هو الأرتيكاريا"]], ["CONTROLOC", "أيه المادة الفعالة؟ و أيه تركيزاته؟ و أيه ال Patient Counseling Points بتاعته", ["Pantoprazole", "20mg, 40mg", "بيتاخد قبل الأكل علي الأقل بنص ساعة. مرة واحدة في اليوم 40mg. مرتين في اليوم 20mg. بيتبلغ زي ماهو ميبقاش Crused أو Chewed"]], ["OMEZ", "أيه المادة الفعالة؟ و أيه تركيزاته؟ و أيه المشكلة بتاعته؟", ["Omeprazole", "10mg, 20mg, 40mg", "أكتر واحد ليه contraindication زي: مع Clopidogrel (بيقلل مفعوله)"]], ["RANI-F", "ليه مسمينه F ؟", ["Ranitidine اتسحب من السوق لأنه اتضح إن فيه potential carcinogen, N-Nitrosodimethylamine (NDMA). الشركات استبدلته بـ Famotidine، اللي هو من نفس العيلة H2 blocker بس آمن. اسم Rani-F = \"Rani\" من Ranitidine (الاسم القديم) + \"F\" من Famotidine (المادة الجديدة)"]], ["KETOFAN", "أيه أشهر Side Effects ل NSAIDs؟", ["Gastritis, Stomach Ulcer", "Kidney failure on long term use", "Increase blood pressure"]], ["PANADOL", "أيه الفرق بين أنواع بنادول المسكنة و أيه أستخدامهم؟", ["Panadol Advance (الأزرق): Paracetamol 500mg only، مسكن و خافض للحرارة و آمن للحوامل", "Panadol Extra (الأحمر): Paracetamol 500mg + Caffeine 65mg، مسكن و خافض للحرارة بصورة أحسن و غير آمن للحوامل", "Panadol Migraine (الأسود): Paracetamol 500mg + Caffeine 65mg + Acetylsalicylic acid 250mg، متخصص لوجع الصداع النصفي"]], ["COLOVERIN", "أيه الفرق بين أنواعه و أيه الفرق بينهم؟", ["Coloverin (Mebeverine 135mg): للتقلصات", "Coloverin A (Mebeverine 135mg + Chlordiazepoxide 5mg): للتقلصات و للقولون العصبي (بيقلل التوتر)", "Coloverin D (Mebeverine 135mg + Dimethicone 40mg): للتقلصات و الغازات و الأنتفاخات", "Coloverin SR (Mebeverine 200mg): Sustained Release"]], ["SPASMOFREE", "أيه المادة الفعالة؟ و أيه بدايله؟", ["Tiemonium methylsulphate 50mg", "Visceralgine", "Viscera"]], ["SELGON", "أيه المادة الفعالة؟ لأنهي نوع كحة؟ و أيه ال dosage form اللي موجود بيها في السوق؟", ["Pipazethate 20mg", "Dry Cough", "أقراص و لبوس و حقن"]], ["TUSSIKAN", "ايه هو off-label use المشهور ليه ؟ وايه ال side effects في الجرعات الكبيرة؟", ["بيستخدم بجرعات كبيرة ل Sedation", "دوخة و صداع و نعاس"]]], "a": ["أدوية للكحة الناشفة", "قطرات مرطبة للعين", "بدايل Nexium (Esomeprazole 20, 40mg)", "بدايل Controloc (Pantoprazole 20, 40mg)", "بدايل Omez (Omeprazole 10, 20, 40mg)", "بدايل Panadol (Paracetamol 500mg)"]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const CM=['c+1','c+1','c-1','c-1','c+3','c-3','cs','cs','cs','cs'];
+function mkDeck(t){const d=[];if(t.includes('o'))D.o.forEach((_,i)=>d.push('o'+i));if(t.includes('f'))D.f.forEach((_,i)=>d.push('f'+i));if(t.includes('a'))D.a.forEach((_,i)=>d.push('a'+i));if(t.includes('c'))d.push(...CM);return shuf(d)}
+const mkS=(ps,ph,deck)=>({ps,t:0,deck,c:null,ph,h:1,hr:2,tk:[],bd:{},bw:null,m:'',code:''});
+
+let S=null,mode='home',room=null,isH=false,code='',nm='';
+try{nm=localStorage.getItem('otcn')||''}catch(e){}
+let rt=0,rtc='',joinTm=0,hint='';
+
+function myId(){if(mode=='solo'||isH)return mode=='solo'?'me':'H';try{const p=room.peers().find(x=>x.isMe);return p?p.peer:null}catch(e){return null}}
+
+function ap(S,a,id,host){
+ if(a.k=='start'&&host&&S.ph=='lobby'){S.deck=mkDeck('ofac');S.ph='idle';return true}
+ const me=S.ps.find(x=>x.id==id);if(!me)return false;
+ if(a.k=='skip'&&host){S.t=(S.t+1)%S.ps.length;S.c=null;S.m='';S.ph=S.deck.length?'idle':'end';return true}
+ const p=S.ps[S.t],cur=p.id==id,ty=S.c?S.c[0]:'',ix=S.c?+S.c.slice(1):0;
+ const nxt=()=>{S.t=(S.t+1)%S.ps.length;S.c=null;S.m='';S.ph=S.deck.length?'idle':'end'};
+ switch(S.ph){
+ case'idle':if(a.k=='draw'&&cur){const c=S.deck.pop();S.c=c;S.h=1;S.hr=2;S.tk=[];S.bd={};S.m='';
+  if(c[0]=='c'){const v=c.slice(1);if(v=='s')S.m='SKIP';else{p.s+=+v;S.m=v}S.ph='res'}
+  else S.ph=c[0]=='o'?'o':c[0]=='f'?'f':'b';return true}break;
+ case'o':if(!cur)break;
+  if(a.k=='hint'&&S.h<3){S.h++;return true}
+  if(a.k=='guess'){if(norm(a.v)&&norm(a.v)==norm(D.o[ix][0])){const g=4-S.h;p.s+=g;S.m='✔ +'+g;S.ph='res'}
+   else if(--S.hr<=0){p.s-=3;S.m='✘ -3';S.ph='res'}else S.m='✘';return true}
+  if(a.k=='give'){p.s-=3;S.m='✘ -3';S.ph='res';return true}break;
+ case'f':if(cur&&a.k=='guess'){const ok=norm(a.v)==norm(D.f[ix][0]);p.s+=ok?1:-1;S.m=ok?'✔ +1':'✘ -1';S.ph='f2';return true}break;
+ case'f2':if(a.k=='tick'&&cur&&!S.tk[a.i]){S.tk[a.i]=1;p.s++;return true}
+  if(a.k=='next'&&(cur||host)){nxt();return true}break;
+ case'b':if(a.k=='bid'){S.bd[id]=Math.min(99,Math.max(0,a.v|0));
+  if(S.ps.every(x=>S.bd[x.id]!=null)){let b=S.ps[0];S.ps.forEach(x=>{if(S.bd[x.id]>S.bd[b.id])b=x});S.bw=b.id;S.ph='a2'}return true}break;
+ case'a2':if((S.bw==id||host)&&(a.k=='ok'||a.k=='no')){const w=S.ps.find(x=>x.id==S.bw);w.s+=a.k=='ok'?5:-5;S.m=a.k=='ok'?'✔ +5':'✘ -5';S.ph='res';return true}break;
+ case'res':if(a.k=='next'&&(cur||host)){nxt();return true}break}
+ return false}
+
+function bc(){if(isH&&room)room.emit('st',S).catch(()=>{})}
+function go(a){
+ if(mode=='solo'||isH){if(ap(S,a,myId(),true)){bc();render()}}
+ else if(room){room.emit('act',a).catch(()=>{})}
+}
+
+async function online(c,host){
+ const R=await claude.use('room');
+ if(!R){hint='اللعب الأونلاين مش متاح دلوقتي. جرّب تفتح اللينك من حسابك على Claude.';render();return}
+ code=c;isH=host;mode='online';
+ room=await R.join('otc'+c);
+ room.on('act',m=>{if(!isH)return;const d=m.data||{};
+  if(d.k=='join'){if(!S.ps.some(p=>p.id==m.peer)){S.ps.push({id:m.peer,n:String(d.n||'لاعب').slice(0,14),s:0});bc();render()}}
+  else if(ap(S,d,m.peer,false)){bc();render()}});
+ room.on('st',m=>{if(isH||m.isMe)return;S=m.data;render()});
+ room.onPeers(ch=>{if(isH&&ch.joined&&ch.joined.length)bc()});
+ if(host){S=mkS([{id:'H',n:nm||'المضيف',s:0}],'lobby',[]);S.code=c;render()}
+ else{S=null;render();const j=()=>{if(S&&S.ps.some(p=>p.id==myId())){clearInterval(joinTm);return}room.emit('act',{k:'join',n:nm||'لاعب'}).catch(()=>{})};j();joinTm=setInterval(j,2000)}
+}
+
+function startSolo(t){mode='solo';isH=false;S=mkS([{id:'me',n:nm||'أنا',s:0}],'idle',mkDeck(t));render()}
+function home(){mode='home';S=null;try{room&&room.leave&&room.leave()}catch(e){}room=null;clearInterval(joinTm);render()}
+
+const B=(k,l,c='',x='')=>`<button class="${c}" data-k="${k}" ${x}>${l}</button>`;
+function hints(r,full){const h=full?3:S.h;let s='';for(let i=0;i<h;i++)s+=`<div class="h h${i+1}"><span>${esc(r[i+1])}</span><i>+${3-i}</i></div>`;return s}
+
+function render(){
+ const A=$('#app');let h='<h1>أوتسي</h1>';
+ if(mode=='home'||!S){
+  if(mode=='home'){
+   h+=`<p class="sub">اتعلم الأسماء التجارية للأدوية بالعب</p>
+   <div class="box"><input id="nm" placeholder="اسمك" maxlength="14" value="${esc(nm)}"></div>
+   <div class="box"><b>العب لوحدك</b>${B('s_all','كل الكروت (80)','s')}${B('s_o','أوتسي بس (41 كارت)','s')}${B('s_f','شقلب وأقلب (23 كارت)','s')}${B('s_a','المزاد (6 كروت)','s')}</div>
+   <p class="sm">اللعب لوحدك للمذاكرة. بتشتغل من غير نت بعد أول فتح.</p>`;
+  }else h+=`<div class="box m">بندخل الغرفة ${esc(code)} ...<p class="sm">استنى المضيف يبدأ اللعبة</p></div>`+B('hm','رجوع','s');
+  if(hint)h+=`<div class="box">${esc(hint)}</div>`;
+  A.innerHTML=h;return}
+ const me=myId(),cur=S.ps[S.t],mine=cur&&cur.id==me,ty=S.c?S.c[0]:'',ix=S.c?+S.c.slice(1):0;
+ if(S.ph=='lobby'){
+  h+=`<div class="box"><p class="m">كود الغرفة: ${esc(S.code)}</p><p class="sm">ابعت الكود واللينك لصحابك</p>${S.ps.map(p=>`<div class="it">${esc(p.n)}</div>`).join('')}</div>`;
+  h+=isH?B('start','ابدأ اللعبة','g'):'<p class="sm">استنى المضيف يبدأ...</p>';A.innerHTML=h+B('hm','خروج','s');return}
+ h+=`<div class="bar">${S.ps.map((p,i)=>`<div class="pl ${i==S.t?'on':''}">${esc(p.n)}${p.id==me?' (أنا)':''}<b>${p.s}</b></div>`).join('')}</div>`;
+ h+=`<p class="sm">باقي ${S.deck.length} كارت</p>`;
+ if(S.ph=='end'){const r=[...S.ps].sort((a,b)=>b.s-a.s);h+=`<div class="box"><p class="m">خلصت الكروت 🎉</p>${r.map((p,i)=>`<div class="it"><span>${i+1}. ${esc(p.n)}</span><b>${p.s}</b></div>`).join('')}</div>`+B('hm','رجوع للقايمة','s');A.innerHTML=h;return}
+ if(S.ph=='idle'){h+=`<div class="box m">${mine?'دورك! اسحب كارت':'دور '+esc(cur.n)}</div>`+(mine?B('draw','اسحب كارت'):'');}
+ else if(ty=='c'){const v=S.c.slice(1);h+=`<div class="box"><div class="cmd">${v=='s'?'SKIP ⏭':v}</div><p class="sm">كارت أوامر: ${v=='s'?'الدور بيعدّي':'اتطبق على '+esc(cur.n)}</p></div>`+((mine||isH)?B('next','كمّل'):'')}
+ else if(ty=='o'){const r=D.o[ix],res=S.ph=='res';
+  h+=`<div class="box"><p class="sm">أوتسي ${'❤️'.repeat(S.hr)}</p>${hints(r,res)}`;
+  if(res)h+=`<div class="ans">${esc(r[0])}</div><div class="m">${S.m}</div>`;
+  else if(S.m)h+=`<div class="m">${S.m} (جرّب تاني)</div>`;
+  h+='</div>';
+  if(res)h+=(mine||isH)?B('next','الكارت اللي بعده'):'';
+  else if(mine)h+=`<div class="box"><input id="gs" dir="ltr" placeholder="اكتب الاسم التجاري" autocomplete="off">${B('guess','خمّن')}<div class="row">${B('hint','أوتسي (hint كمان)','s',S.h>=3?'disabled':'')}${B('give','مش عارف (-3)','r')}</div></div>`;
+  else h+=`<p class="sm">${esc(cur.n)} بيخمّن...</p>`}
+ else if(ty=='f'){const r=D.f[ix],nmx=r[0].toUpperCase();
+  h+=`<div class="box"><p class="sm">شقلب وأقلب: الاسم معكوس حرف حرف</p><div class="big">${esc([...nmx].reverse().join(' '))}</div>`;
+  if(S.ph=='f'){h+=mine?`<input id="gs" dir="ltr" placeholder="رتّبها واكتب الاسم" autocomplete="off">${B('guess','خمّن (+1 / -1)')}`:`<p class="sm">${esc(cur.n)} بيخمّن...</p>`}
+  else{h+=`<div class="ans">${esc(r[0])}</div><div class="m">${S.m}</div><hr><p><b>${esc(r[1])}</b></p><p class="sm">كل إجابة صح = +1 (من غير خسارة)</p>`;
+   r[2].forEach((x,i)=>h+=`<div class="it"><span>${esc(x)}</span>${mine?`<button class="g" data-k="tick" data-i="${i}" ${S.tk[i]?'disabled':''}>+1</button>`:(S.tk[i]?'✔':'')}</div>`)}
+  h+='</div>';if(S.ph=='f2'&&(mine||isH))h+=B('next','الكارت اللي بعده')}
+ else if(ty=='a'){const q=D.a[ix];
+  h+=`<div class="box"><p class="sm">المزاد: كل واحد يقول يقدر يقول كام دوا في 90 ثانية</p><div class="m">${esc(q)}</div>`;
+  if(S.ph=='b'){const n=S.ps.filter(x=>S.bd[x.id]!=null).length;
+   h+=S.bd[me]==null?`<input id="bd" type="number" inputmode="numeric" min="0" max="99" placeholder="هتقول كام؟">${B('bid','زايد')}`:'<p class="sm">استنى باقي اللاعبين...</p>';h+=`<p class="sm">${n}/${S.ps.length} زايدوا</p>`}
+  else{const w=S.ps.find(x=>x.id==S.bw);
+   h+=`<p class="m">${esc(w.n)} زايد بـ ${S.bd[S.bw]}</p>`;
+   if(S.ph=='a2'){h+=`<div class="t" id="tm">90</div>`;h+=(S.bw==me||isH)?`<div class="row">${B('ok','قلتهم ✔ (+5)','g')}${B('no','معرفتش (-5)','r')}</div>`:'<p class="sm">الوقت شغال...</p>'}
+   else h+=`<div class="m">${S.m}</div>`}
+  h+='</div>';if(S.ph=='res'&&(mine||isH))h+=B('next','الكارت اللي بعده')}
+ if(isH&&S.ph!='idle'&&S.ph!='res'&&S.ph!='end')h+=B('skip','تخطي الكارت (للمضيف)','s');
+ A.innerHTML=h+B('hm','خروج','s');
+ if(S.ph=='a2'){const k=S.c+S.t+S.deck.length;if(rtc!=k){rtc=k;rt=Date.now()}}
+ const g=$('#gs');if(g){g.focus();g.onkeydown=e=>{if(e.key=='Enter')$('[data-k=guess]').click()}}
+}
+setInterval(()=>{const e=$('#tm');if(e){const r=Math.max(0,90-Math.floor((Date.now()-rt)/1000));e.textContent=r}},500);
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+ const n=$('#nm');if(n){nm=n.value.trim().slice(0,14);try{localStorage.setItem('otcn',nm)}catch(x){}}
+ if(k=='hm')return home();
+ if(k.startsWith('s_'))return startSolo(k=='s_all'?'ofac':k[2]);
+ if(k=='mk')return online(String(1000+Math.random()*9000|0),true);
+ if(k=='jn'){const c=($('#cd')||{}).value;if(c&&c.trim())online(c.trim(),false);return}
+ const a={k};
+ if(k=='guess'){const g=$('#gs');if(!g||!g.value.trim())return;a.v=g.value}
+ if(k=='bid'){const g=$('#bd');if(!g||g.value==='')return;a.v=g.value}
+ if(k=='tick')a.i=+b.dataset.i;
+ go(a)});
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
